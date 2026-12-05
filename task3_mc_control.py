@@ -4,7 +4,7 @@ Training only samples weekly returns Z; the known law is used only to evaluate
 frozen checkpoint policies exactly (Figure 3) and for the benchmark v* (Task 2).
 
 Run:  python task3_mc_control.py            (full budget, about 10 minutes)
-      python task3_mc_control.py --quick    (small budget smoke test)
+      python task3_mc_control.py --quick    (small budget smoke test; writes *_quick files)
 Out:  figures/exploration_sensitivity.pdf, results/task3.json
 """
 import argparse
@@ -150,8 +150,10 @@ def main():
     ap.add_argument("--quick", action="store_true", help="small budget smoke test")
     args = ap.parse_args()
     n_ep, cps, n_test = N_EPISODES, CHECKPOINTS, N_TEST
-    if args.quick:
+    fig_path, json_path = "figures/exploration_sensitivity.pdf", "results/task3.json"
+    if args.quick:  # smoke test: separate files, so the reported outputs are never overwritten
         n_ep, cps, n_test = 2_000, (100, 500, 2_000), 1_000
+        fig_path, json_path = "figures/exploration_sensitivity_quick.pdf", "results/task3_quick.json"
     os.makedirs("figures", exist_ok=True)
     os.makedirs("results", exist_ok=True)
 
@@ -203,7 +205,7 @@ def main():
     ax.grid(alpha=0.3, which="both")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    fig.savefig("figures/exploration_sensitivity.pdf")
+    fig.savefig(fig_path)
 
     # Table 2: fresh test episodes from x0
     print(f"\nTable 2: {n_test} fresh episodes from x0 per policy (seed {TEST_SEED})")
@@ -218,9 +220,9 @@ def main():
               f"exact: {el:.4f}, {eh:.4f}, {et:.1f}")
     out["table2"] = table
     out["n_test"] = n_test
-    with open("results/task3.json", "w") as f:
+    with open(json_path, "w") as f:
         json.dump(out, f, indent=1)
-    print("Saved figures/exploration_sensitivity.pdf and results/task3.json")
+    print(f"Saved {fig_path} and {json_path}")
 
 
 if __name__ == "__main__":

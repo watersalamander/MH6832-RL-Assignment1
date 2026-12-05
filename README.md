@@ -85,7 +85,9 @@ policy from x0 (seed 2026). **Runtime: about 10 minutes** on a laptop (progress 
 Expected output: the console results in the tables below, `figures/exploration_sensitivity.pdf`
 (Figure 3) and `results/task3.json`.
 
-A quick smoke test (2,000 episodes, ~15 seconds; *not* the reported results):
+A quick smoke test (2,000 episodes, ~15 seconds; *not* the reported results). It writes to
+`figures/exploration_sensitivity_quick.pdf` and `results/task3_quick.json`, so the reported
+Figure 3 and `results/task3.json` are left untouched:
 
 ```bash
 python task3_mc_control.py --quick

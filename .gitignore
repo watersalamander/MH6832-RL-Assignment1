@@ -11,3 +11,6 @@ MH6832_Report_Template.tex
 report.tex
 report.pdf
 *.zip
+# Task 3 --quick smoke-test outputs
+*_quick.pdf
+*_quick.json
