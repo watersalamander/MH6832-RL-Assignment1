@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+*.aux
+*.log
+*.out
+*.synctex.gz
+# course materials (not redistributed)
+MH6832_Assignment.pdf
+MH6832_Report_Template.tex
+# report (submitted separately on NTULearn)
+report.tex
+report.pdf
+*.zip

@@ -1,0 +1,31 @@
+Benchmark v*(x0) from policy iteration: 6.249480
+Pilot initial pi_0 (Defensive): P(Low)=1.000 P(High)=0.000 E[tau]=35.6 weeks
+Pilot uniform random: P(Low)=0.714 P(High)=0.286 E[tau]=35.7 weeks
+
+Exploring starts (greedy): seed 11, 100000 episodes in 137s, mean episode length 117.2 (max 1655)
+  n=    100: gap = 0.17454, g_n(x0) = High-beta
+  n=   1000: gap = 0.03863, g_n(x0) = Index
+  n=  10000: gap = 0.03040, g_n(x0) = Growth
+  n=  30000: gap = 0.02028, g_n(x0) = Growth
+  n= 100000: gap = 0.01459, g_n(x0) = Growth
+
+$\varepsilon$-greedy, $\varepsilon$=0.1: seed 12, 100000 episodes in 124s, mean episode length 88.5 (max 1040)
+  n=    100: gap = 0.30110, g_n(x0) = Balanced
+  n=   1000: gap = 0.09761, g_n(x0) = Blue-chip
+  n=  10000: gap = 0.07795, g_n(x0) = Balanced
+  n=  30000: gap = 0.05505, g_n(x0) = Index
+  n= 100000: gap = 0.04858, g_n(x0) = Index
+  reference gap of eps-greedy around pi*: 0.07875
+
+$\varepsilon$-greedy, $\varepsilon$=0.3: seed 13, 100000 episodes in 107s, mean episode length 71.3 (max 549)
+  n=    100: gap = 0.27927, g_n(x0) = Growth
+  n=   1000: gap = 0.17763, g_n(x0) = Blue-chip
+  n=  10000: gap = 0.15712, g_n(x0) = Blue-chip
+  n=  30000: gap = 0.15413, g_n(x0) = Blue-chip
+  n= 100000: gap = 0.14221, g_n(x0) = Index
+  reference gap of eps-greedy around pi*: 0.22278
+
+Table 2: 10000 fresh episodes from x0 per policy (seed 2026)
+  Greedy after exploring starts: Low 1.0000, High 0.0000, mean tau 127.1 (se 1.3); exact: 1.0000, 0.0000, 124.2
+  eps-greedy (eps=0.1): Low 0.9764, High 0.0236, mean tau 91.4 (se 0.6); exact: 0.9774, 0.0226, 91.0
+Saved figures/exploration_sensitivity.pdf and results/task3.json
